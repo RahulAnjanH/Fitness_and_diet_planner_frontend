@@ -25,93 +25,112 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Background overlay for better text visibility */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/60 via-purple-900/50 to-blue-900/60"></div>
-      
-      <div className="max-w-md w-full space-y-8 relative z-10">
-        <div className="text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative flex items-center justify-center w-24 h-24 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl shadow-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent"></div>
-              <svg className="relative w-14 h-14 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4" />
-              </svg>
+    <div className="auth-page login-page">
+      <div className="auth-decor">
+        <div className="auth-grid" />
+        <span className="auth-orb orb-one" />
+        <span className="auth-orb orb-two" />
+        <span className="auth-orb orb-three" />
+      </div>
+
+      <div className="auth-content">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center">
+          <div className="space-y-8 text-white">
+            <span className="auth-tag">Welcome back</span>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                Reconnect with your{" "}
+                <span className="bg-gradient-to-r from-sky-200 via-cyan-200 to-blue-300 bg-clip-text text-transparent">
+                  fitness ritual
+                </span>
+              </h1>
+              <p className="text-lg text-slate-100/80 max-w-2xl">
+                Sync workouts, hydration and AI-powered plans in one lucid glass cockpit.
+                Your personalized insights are waiting with live metrics and mood-aware reminders.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="auth-stat-card">
+                <p className="text-3xl font-bold text-sky-200">120K+</p>
+                <p className="text-xs uppercase tracking-wide text-slate-100/70">Workouts logged</p>
+              </div>
+              <div className="auth-stat-card">
+                <p className="text-3xl font-bold text-rose-200">98%</p>
+                <p className="text-xs uppercase tracking-wide text-slate-100/70">Goal adherence</p>
+              </div>
+              <div className="auth-stat-card">
+                <p className="text-3xl font-bold text-emerald-200">24/7</p>
+                <p className="text-xs uppercase tracking-wide text-slate-100/70">AI assistance</p>
+              </div>
             </div>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 drop-shadow-lg">
-            <span className="bg-gradient-to-r from-blue-300 via-purple-200 to-pink-300 bg-clip-text text-transparent">
-              Health & Fitness
-            </span>
-          </h2>
-          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 drop-shadow-md">Welcome Back</h3>
-          <p className="text-base text-white/90 font-medium">
-            Transform your wellness journey with personalized plans
-          </p>
-        </div>
-        
-        <div className="glass-card-strong py-8 px-6 sm:px-8 rounded-3xl">
-          <form className="space-y-6" onSubmit={handleLogin}>
-            {error && (
-              <div className="bg-red-500/20 backdrop-blur-sm border-l-4 border-red-400 p-4 rounded-lg">
-                <p className="text-sm text-red-100 font-medium">{error}</p>
-              </div>
-            )}
-            
-            <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-white mb-2 drop-shadow-sm">
-                Email address
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="appearance-none relative block w-full px-4 py-3.5 bg-white/90 backdrop-blur-sm border-2 border-white/30 placeholder-gray-500 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 focus:bg-white sm:text-sm transition-all shadow-lg"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="password" className="block text-sm font-semibold text-white mb-2 drop-shadow-sm">
-                Password
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                className="appearance-none relative block w-full px-4 py-3.5 bg-white/90 backdrop-blur-sm border-2 border-white/30 placeholder-gray-500 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 focus:bg-white sm:text-sm transition-all shadow-lg"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
 
-            <div>
+          <div className="glass-card-strong glass-tilt rounded-[30px] border border-white/25 shadow-[0_20px_70px_rgba(14,116,144,0.35)] p-8 sm:p-10">
+            <div className="space-y-2 mb-6 text-center">
+              <p className="text-sm uppercase tracking-[0.35em] text-slate-200/70">Login</p>
+              <h2 className="text-3xl font-semibold text-white">Access your cockpit</h2>
+              <p className="text-slate-100/70 text-sm">Secure sign-in powered by zero-trust safeguards</p>
+            </div>
+            <form className="space-y-6" onSubmit={handleLogin}>
+              {error && (
+                <div className="bg-rose-500/20 backdrop-blur-sm border border-rose-300/60 text-rose-50 rounded-2xl px-4 py-3 text-sm font-medium shadow-inner shadow-rose-900/40">
+                  {error}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-white">
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className="appearance-none block w-full px-4 py-3.5 rounded-2xl border border-white/30 bg-white/90 text-slate-900 placeholder-slate-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-200"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-white">
+                  Password
+                </label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  className="appearance-none block w-full px-4 py-3.5 rounded-2xl border border-white/30 bg-white/90 text-slate-900 placeholder-slate-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-200"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent text-base font-semibold rounded-xl text-white bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+                className="w-full rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 py-3.5 text-base font-semibold text-white shadow-xl shadow-sky-900/40 hover:shadow-2xl hover:from-sky-400 hover:via-blue-400 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-200 focus:ring-offset-slate-900/30 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? "Signing in..." : "Sign In"}
               </button>
-            </div>
 
-            <div className="text-center">
-              <p className="text-sm text-white/90 font-medium">
-                Don't have an account?{" "}
-                <Link to="/register" className="font-semibold text-blue-300 hover:text-blue-200 transition-colors underline decoration-2 underline-offset-2">
-                  Sign up here
+              <div className="text-center text-sm text-white/80">
+                <span>Need a profile? </span>
+                <Link
+                  to="/register"
+                  className="font-semibold text-sky-200 hover:text-white underline underline-offset-4 decoration-sky-200/60"
+                >
+                  Create one here
                 </Link>
-              </p>
-            </div>
-          </form>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>

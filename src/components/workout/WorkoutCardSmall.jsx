@@ -10,15 +10,32 @@ export default function WorkoutCardSmall({ workout, onOpen }) {
     return 'bg-gray-100 text-gray-800';
   };
 
+  const getThumbnail = () => {
+    if (workout.thumbnailUrl) return workout.thumbnailUrl;
+    const primary = workout.media && workout.media[0];
+    if (primary && primary.type === "youtube" && primary.url) {
+      try {
+        const u = new URL(primary.url);
+        const vid = u.searchParams.get("v") || (u.pathname ? u.pathname.split("/").pop() : null);
+        if (vid) return `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+      } catch {
+        // ignore parsing errors
+      }
+    }
+    return null;
+  };
+
+  const thumbnail = getThumbnail();
+
   return (
     <div 
       onClick={onOpen}
       className="group cursor-pointer bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden border border-gray-100"
     >
-      {workout.thumbnailUrl && (
+      {thumbnail ? (
         <div className="relative overflow-hidden">
           <img 
-            src={workout.thumbnailUrl} 
+            src={thumbnail} 
             alt={workout.title} 
             className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300" 
           />
@@ -26,6 +43,13 @@ export default function WorkoutCardSmall({ workout, onOpen }) {
             <span className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${getDifficultyColor(workout.difficulty)}`}>
               {workout.difficulty}
             </span>
+          </div>
+        </div>
+      ) : (
+        <div className="h-48 bg-gradient-to-br from-orange-100 via-rose-100 to-red-100 flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-4xl mb-2">💪</div>
+            <p className="text-sm text-gray-600">Workout preview</p>
           </div>
         </div>
       )}

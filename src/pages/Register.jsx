@@ -29,113 +29,142 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="relative flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-500 via-blue-500 to-purple-500 rounded-2xl shadow-xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
-              <svg className="relative w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4" />
-              </svg>
+    <div className="auth-page register-page">
+      <div className="auth-decor">
+        <div className="auth-grid" />
+        <span className="auth-orb orb-one" />
+        <span className="auth-orb orb-two" />
+        <span className="auth-orb orb-three" />
+      </div>
+
+      <div className="auth-content">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] items-center">
+          <div className="space-y-8 text-white">
+            <span
+              className="auth-tag"
+              style={{
+                "--auth-tag-bg": "rgba(16, 185, 129, 0.18)",
+                "--auth-tag-border": "rgba(167, 243, 208, 0.55)",
+                "--auth-tag-color": "#ecfdf5",
+                "--auth-tag-dot": "#6ee7b7",
+              }}
+            >
+              Start today
+            </span>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                Build your{" "}
+                <span className="bg-gradient-to-r from-emerald-200 via-teal-100 to-lime-200 bg-clip-text text-transparent">
+                  luminous wellness stack
+                </span>
+              </h1>
+              <p className="text-lg text-slate-100/80 max-w-xl">
+                Register to unlock adaptive workout schedules, AI-generated meal plans, and a self-aware dashboard
+                that grows brighter with your consistency.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="auth-stat-card border-emerald-200/30">
+                <p className="text-3xl font-bold text-emerald-200">+350</p>
+                <p className="text-xs uppercase tracking-wide text-slate-100/70">Personalized diets</p>
+              </div>
+              <div className="auth-stat-card border-orange-200/30">
+                <p className="text-3xl font-bold text-orange-200">8.6h</p>
+                <p className="text-xs uppercase tracking-wide text-slate-100/70">Average weekly streak</p>
+              </div>
             </div>
           </div>
-          <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
-            <span className="bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Health and Fitness Planner
-            </span>
-          </h2>
-          <h3 className="text-2xl font-bold text-gray-700 mb-2">Create your account</h3>
-          <p className="text-sm text-gray-600">
-            Join us and start your wellness journey
-          </p>
-        </div>
-        
-        <div className="bg-white py-8 px-6 shadow-xl rounded-2xl border border-gray-100">
-          <form className="space-y-6" onSubmit={handleRegister}>
-            {success && (
-              <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded">
-                <p className="text-sm text-green-700">Registration successful! Redirecting...</p>
-              </div>
-            )}
-            
-            {error && (
-              <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded">
-                <p className="text-sm text-red-700">{error}</p>
-              </div>
-            )}
-            
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                Full Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 focus:z-10 sm:text-sm transition-all"
-                placeholder="Enter your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Email address
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 focus:z-10 sm:text-sm transition-all"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                Password
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                required
-                className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 focus:z-10 sm:text-sm transition-all"
-                placeholder="Create a password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+
+          <div className="glass-card-strong glass-tilt rounded-[32px] border border-white/25 shadow-[0_20px_70px_rgba(16,185,129,0.35)] p-8 sm:p-10">
+            <div className="space-y-3 text-center mb-6">
+              <p className="text-sm uppercase tracking-[0.35em] text-slate-200/70">Register</p>
+              <h2 className="text-3xl font-semibold text-white">Create your profile</h2>
+              <p className="text-slate-100/70 text-sm">We’ll tailor the experience based on your goals</p>
             </div>
 
-            <div>
+            <form className="space-y-6" onSubmit={handleRegister}>
+              {success && (
+                <div className="bg-emerald-400/20 border border-emerald-200/60 text-emerald-50 rounded-2xl px-4 py-3 text-sm font-medium shadow-inner shadow-emerald-900/40">
+                  Registration successful! Redirecting...
+                </div>
+              )}
+
+              {error && (
+                <div className="bg-rose-500/20 border border-rose-200/70 text-rose-50 rounded-2xl px-4 py-3 text-sm font-medium shadow-inner shadow-rose-900/40">
+                  {error}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <label htmlFor="name" className="block text-sm font-semibold text-white">
+                  Full name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  className="appearance-none block w-full px-4 py-3.5 rounded-2xl border border-white/30 bg-white/90 text-slate-900 placeholder-slate-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:border-emerald-200"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-white">
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className="appearance-none block w-full px-4 py-3.5 rounded-2xl border border-white/30 bg-white/90 text-slate-900 placeholder-slate-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:border-emerald-200"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-white">
+                  Password
+                </label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  className="appearance-none block w-full px-4 py-3.5 rounded-2xl border border-white/30 bg-white/90 text-slate-900 placeholder-slate-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:border-emerald-200"
+                  placeholder="Create a password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
               <button
                 type="submit"
                 disabled={loading || success}
-                className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                className="w-full rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 py-3.5 text-base font-semibold text-slate-900 shadow-xl shadow-emerald-900/30 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-200 focus:ring-offset-slate-900/30 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? "Creating account..." : success ? "Success!" : "Create account"}
               </button>
-            </div>
 
-            <div className="text-center">
-              <p className="text-sm text-gray-600">
-                Already have an account?{" "}
-                <Link to="/" className="font-medium text-green-600 hover:text-green-500 transition-colors">
+              <div className="text-center text-sm text-white/80">
+                <span>Already have an account? </span>
+                <Link
+                  to="/"
+                  className="font-semibold text-emerald-200 hover:text-white underline underline-offset-4 decoration-emerald-200/70"
+                >
                   Sign in here
                 </Link>
-              </p>
-            </div>
-          </form>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>

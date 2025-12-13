@@ -8,6 +8,16 @@ const client = axios.create({
   timeout: 60000,
 });
 
+client.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `${token}`;
+    }
+  }
+  return config;
+});
+
 export async function fetchWorkoutsList() {
   const resp = await client.get("/api/workouts");
   return resp.data;

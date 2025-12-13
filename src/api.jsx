@@ -27,3 +27,6 @@ export const generateDiet = (data, token) =>
 
 export const saveProfile = (data, token) =>
   API.post('/diet/profile', data, { headers: { Authorization: `${token}` }});
+
+export const getProgressOverview = (token) =>
+  API.get("/progress/overview", { headers: { Authorization: `${token}` } });

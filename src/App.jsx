@@ -9,6 +9,7 @@ import WaterTracker from "./pages/WaterTracker";
 import DietPlans from "./pages/DietPlans";
 import AIDietPage from "./pages/AIDietPage";
 import WorkoutModule from "./components/workout/WorkoutModule"
+import Progress from "./pages/Progress";
 function App() {
   return (
     <Router>
@@ -46,6 +47,11 @@ function App() {
         <Route path="/workouts" element={
           <ProtectedRoute>
             <WorkoutModule />
+          </ProtectedRoute>
+        } />
+        <Route path="/progress" element={
+          <ProtectedRoute>
+            <Progress />
           </ProtectedRoute>
         } />
       </Routes>

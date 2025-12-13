@@ -95,6 +95,16 @@ export default function Navbar() {
                 >
                   Workouts
                 </Link>
+                <Link
+                  to="/progress"
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive("/progress")
+                      ? "bg-blue-100 text-blue-700"
+                      : "text-gray-700 hover:bg-gray-100"
+                  }`}
+                >
+                  Progress
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="ml-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-medium transition-colors shadow-sm"

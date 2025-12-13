@@ -71,6 +71,14 @@ export default function Dashboard() {
       gradient: "from-orange-500 to-red-500",
       route: "/workouts",
       color: "orange"
+    },
+    {
+      title: "Progress",
+      description: "Monitor weight, hydration, and workout adherence with live charts and summaries.",
+      icon: "📈",
+      gradient: "from-green-500 to-emerald-500",
+      route: "/progress",
+      color: "green" 
     }
   ];
 
@@ -124,7 +132,8 @@ export default function Dashboard() {
                     backgroundColor: card.color === 'blue' ? '#3b82f6' : 
                                     card.color === 'cyan' ? '#06b6d4' : 
                                     card.color === 'green' ? '#10b981' : 
-                                    card.color === 'purple' ? '#a855f7' : 
+                                    card.color === 'purple' ? '#a855f7' :
+                                    card.color === 'indigo' ? '#6366f1' : 
                                     '#f97316'
                   }}
                   onMouseEnter={(e) => {

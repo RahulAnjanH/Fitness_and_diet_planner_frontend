@@ -42,3 +42,207 @@
     inset 0 2px 0 rgba(255, 255, 255, 0.6),
     inset 0 -2px 0 rgba(255, 255, 255, 0.3);
 }
+
+/* Immersive auth hero */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+  background: #01030a;
+  overflow: hidden;
+  perspective: 2000px;
+  color: #f8fafc;
+}
+
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-page::before {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(147, 197, 253, 0.18), transparent 45%),
+    linear-gradient(135deg, rgba(2, 8, 23, 0.85), rgba(15, 6, 33, 0.9)),
+    url("https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=1600&auto=format&fit=crop&q=80");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.2);
+  opacity: 0.8;
+}
+
+.auth-page.register-page::before {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(248, 113, 113, 0.25), transparent 55%),
+    linear-gradient(125deg, rgba(3, 7, 18, 0.9), rgba(17, 24, 39, 0.9)),
+    url("https://images.unsplash.com/photo-1445384763658-0400939829cd?w=1600&auto=format&fit=crop&q=80");
+}
+
+.auth-page::after {
+  background: radial-gradient(circle at 20% 20%, rgba(96, 165, 250, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(248, 113, 113, 0.25), transparent 40%),
+    rgba(2, 6, 23, 0.7);
+  mix-blend-mode: screen;
+}
+
+.auth-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 120px 120px;
+  transform: rotateX(65deg) translateY(-40%);
+  transform-origin: top;
+  filter: drop-shadow(0 10px 40px rgba(59, 130, 246, 0.25));
+  animation: gridPulse 16s linear infinite;
+}
+
+.auth-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(59, 130, 246, 0.35));
+  filter: blur(0) saturate(1.2);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.45);
+  animation: orbFloat 18s ease-in-out infinite;
+}
+
+.auth-orb.orb-one {
+  width: clamp(120px, 18vw, 220px);
+  height: clamp(120px, 18vw, 220px);
+  top: 8%;
+  left: 5%;
+}
+
+.auth-orb.orb-two {
+  width: clamp(160px, 22vw, 260px);
+  height: clamp(160px, 22vw, 260px);
+  bottom: 5%;
+  right: 10%;
+  animation-duration: 22s;
+  background: radial-gradient(circle at 40% 30%, rgba(248, 113, 113, 0.55), rgba(139, 92, 246, 0.35));
+  box-shadow: 0 0 60px rgba(147, 51, 234, 0.4);
+}
+
+.auth-orb.orb-three {
+  width: clamp(70px, 10vw, 140px);
+  height: clamp(70px, 10vw, 140px);
+  bottom: 30%;
+  left: 20%;
+  animation-duration: 12s;
+  background: radial-gradient(circle at 20% 20%, rgba(248, 250, 252, 0.5), rgba(14, 165, 233, 0.35));
+  box-shadow: 0 0 40px rgba(14, 165, 233, 0.4);
+}
+
+.auth-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.glass-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cardFloat 14s ease-in-out infinite alternate;
+}
+
+.glass-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18), transparent 65%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.glass-tilt:hover {
+  transform: translateY(-10px) rotateX(1.5deg) rotateY(-1deg) scale(1.01);
+}
+
+.auth-stat-card {
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 1.25rem;
+  padding: 1rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.auth-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--auth-tag-bg, rgba(14, 165, 233, 0.2));
+  border: 1px solid var(--auth-tag-border, rgba(56, 189, 248, 0.5));
+  color: var(--auth-tag-color, #e0f2fe);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--auth-tag-dot, #38bdf8);
+  box-shadow: 0 0 6px 2px rgba(14, 165, 233, 0.7);
+}
+
+@keyframes cardFloat {
+  0% {
+    transform: translateZ(0) rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: translateZ(12px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -30px, 30px) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-15px, 15px, -30px) scale(0.95);
+  }
+}
+
+@keyframes gridPulse {
+  0% {
+    opacity: 0.35;
+    transform: rotateX(65deg) translateY(-40%) translateZ(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: rotateX(65deg) translateY(-45%) translateZ(20px);
+  }
+  100% {
+    opacity: 0.35;
+    transform: rotateX(65deg) translateY(-40%) translateZ(0);
+  }
+}

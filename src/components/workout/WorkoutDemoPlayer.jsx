@@ -1,6 +1,7 @@
 // frontend/src/components/workout/WorkoutDemoPlayer.jsx
 import React, { useEffect, useRef, useState } from "react";
 import { fetchWorkoutById, postWorkoutLog } from "../../services/workoutApiClient";
+import { searchExerciseGifs } from "../../services/exerciseApiClient";
 
 /**
  * Embeds YouTube watch URLs responsively.
@@ -32,9 +33,13 @@ export default function WorkoutDemoPlayer({ workoutId, onClose }) {
   const [error, setError] = useState(null);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [repCount, setRepCount] = useState(0);
+  const [loggingSession, setLoggingSession] = useState(false);
+  const [logMessage, setLogMessage] = useState(null);
   // iframe src state
   const [iframeSrc, setIframeSrc] = useState("");
   const iframeRef = useRef(null);
+  const [exerciseGifs, setExerciseGifs] = useState({});
+  const [loadingGifFor, setLoadingGifFor] = useState(null);
 
   useEffect(() => {
     async function load() {
@@ -77,17 +82,98 @@ export default function WorkoutDemoPlayer({ workoutId, onClose }) {
     }
   }
 
+  useEffect(() => {
+    async function loadGif() {
+      if (!workout || !workout.steps || !workout.steps.length) return;
+      const step = workout.steps[currentStepIndex];
+      if (!step) return;
+      
+      // Check if we already have this exercise loaded
+      if (exerciseGifs[step.label]) {
+        console.log(`[WorkoutDemo] Already have GIF for: "${step.label}"`);
+        return;
+      }
+      
+      // Skip loading for generic labels that won't match ExerciseDB
+      const skipLabels = ["warm-up", "warm up", "cooldown", "cool down", "rest", "break"];
+      if (skipLabels.includes(step.label.toLowerCase())) {
+        console.log(`[WorkoutDemo] Skipping generic label: "${step.label}"`);
+        return;
+      }
+      
+      setLoadingGifFor(step.label);
+      try {
+        console.log(`[WorkoutDemo] Fetching exercise demo for: "${step.label}"`);
+        const resp = await searchExerciseGifs(step.label);
+        console.log(`[WorkoutDemo] API response for "${step.label}":`, resp);
+        
+        if (resp?.ok && resp?.results && Array.isArray(resp.results) && resp.results.length > 0) {
+          const first = resp.results[0];
+          console.log(`[WorkoutDemo] First result for "${step.label}":`, first);
+          
+          // Check for gifUrl (case-insensitive check)
+          const gifUrl = first?.gifUrl || first?.gif_url || first?.gif;
+          if (gifUrl) {
+            const exerciseData = {
+              id: first.id,
+              name: first.name,
+              target: first.target,
+              bodyPart: first.bodyPart || first.body_part,
+              equipment: first.equipment,
+              gifUrl: gifUrl,
+            };
+            console.log(`[WorkoutDemo] Setting exercise GIF for "${step.label}":`, exerciseData);
+            setExerciseGifs((prev) => {
+              const updated = { ...prev, [step.label]: exerciseData };
+              console.log(`[WorkoutDemo] Updated exerciseGifs state:`, updated);
+              return updated;
+            });
+          } else {
+            console.warn(`[WorkoutDemo] No GIF URL found in result for: ${step.label}`, first);
+          }
+        } else {
+          console.log(`[WorkoutDemo] No results from API for: ${step.label}`, resp);
+        }
+      } catch (err) {
+        console.error(`[WorkoutDemo] Error loading exercise demo for "${step.label}":`, err);
+        if (err.response) {
+          console.error(`[WorkoutDemo] Response error:`, err.response.data);
+        }
+      } finally {
+        setLoadingGifFor(null);
+      }
+    }
+    loadGif();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workout, currentStepIndex]);
+
   async function handleMarkComplete() {
+    if (!workout) return;
+    setLoggingSession(true);
+    setLogMessage(null);
     try {
+      const completedExercises = (workout.steps || []).map((step) => ({
+        stepLabel: step.label,
+        durationSec: step.durationSec,
+        completedAt: new Date().toISOString(),
+        intensity: workout.difficulty,
+        completed: true,
+      }));
       const payload = {
-        notes: `Completed with ${repCount} reps (client)`,
+        notes: `Completed with ${repCount} reps`,
         durationMinutes: workout?.durationMin || null,
+        repCount,
+        completedExercises,
       };
       const resp = await postWorkoutLog(workoutId, payload);
-      alert(resp?.message || "Logged (mock)");
-      if (onClose) onClose();
+      setLogMessage(resp?.message || "Workout logged!");
+      setTimeout(() => {
+        if (onClose) onClose();
+      }, 800);
     } catch (err) {
-      alert("Failed to log: " + (err?.message || "unknown"));
+      setLogMessage(err?.response?.data?.error || "Failed to log workout");
+    } finally {
+      setLoggingSession(false);
     }
   }
 
@@ -252,9 +338,9 @@ export default function WorkoutDemoPlayer({ workoutId, onClose }) {
                 )}
               </div>
 
-              {/* Rep Counter */}
-              <div className="bg-white border border-gray-200 rounded-xl p-6">
-                <h5 className="font-semibold text-gray-900 mb-4">Rep Counter</h5>
+              {/* Rep Counter + ExerciseDB demo */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+                <h5 className="font-semibold text-gray-900">Rep Counter</h5>
                 <div className="flex items-center justify-between mb-4">
                   <button 
                     onClick={() => setRepCount(Math.max(0, repCount - 1))} 
@@ -272,11 +358,99 @@ export default function WorkoutDemoPlayer({ workoutId, onClose }) {
                     +
                   </button>
                 </div>
+                <div className="space-y-3 border-t border-gray-200 pt-4">
+                  <h6 className="text-sm font-semibold text-gray-800 flex items-center gap-2">
+                    <span className="text-lg">🧍‍♀️</span>
+                    Form & technique
+                  </h6>
+                  {workout.steps && workout.steps[currentStepIndex] && (
+                    <p className="text-xs text-gray-600">
+                      Focus on: <span className="font-semibold">{workout.steps[currentStepIndex].label}</span>
+                    </p>
+                  )}
+                  <div className="rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 p-4 flex items-center justify-center min-h-[140px] shadow-sm">
+                    {workout.steps && workout.steps[currentStepIndex] ? (
+                      (() => {
+                        const step = workout.steps[currentStepIndex];
+                        const gif = exerciseGifs[step.label];
+                        console.log(`[WorkoutDemo] Rendering for step "${step.label}":`, { gif, exerciseGifs, currentStepIndex });
+                        
+                        if (gif?.gifUrl) {
+                          return (
+                            <div className="flex flex-col items-center gap-3 w-full">
+                              <div className="bg-white rounded-lg p-2 shadow-md">
+                                <img
+                                  src={gif.gifUrl}
+                                  alt={gif.name || step.label}
+                                  className="max-h-36 w-auto object-contain rounded-md"
+                                  onError={(e) => {
+                                    console.error(`[WorkoutDemo] Failed to load GIF image:`, gif.gifUrl);
+                                    e.target.style.display = 'none';
+                                  }}
+                                  onLoad={() => {
+                                    console.log(`[WorkoutDemo] Successfully loaded GIF for: ${step.label}`);
+                                  }}
+                                />
+                              </div>
+                              <div className="text-center">
+                                <p className="text-sm font-semibold text-gray-800 mb-1">{gif.name || step.label}</p>
+                                {gif.target && (
+                                  <p className="text-[10px] text-gray-600">
+                                    Target: <span className="font-medium">{gif.target}</span>
+                                    {gif.bodyPart && (
+                                      <> • <span className="font-medium">{gif.bodyPart}</span></>
+                                    )}
+                                  </p>
+                                )}
+                                {gif.equipment && Array.isArray(gif.equipment) && gif.equipment.length > 0 && (
+                                  <p className="text-[10px] text-gray-500 mt-1">
+                                    Equipment: {gif.equipment.join(", ")}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        }
+                        if (loadingGifFor === step.label) {
+                          return (
+                            <div className="flex flex-col items-center gap-2">
+                              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                              <p className="text-xs text-gray-600 font-medium">Loading exercise demo…</p>
+                            </div>
+                          );
+                        }
+                        return (
+                          <div className="text-center space-y-2">
+                            <p className="text-xs font-medium text-gray-700">
+                              💡 Posture Tip
+                            </p>
+                            <p className="text-xs text-gray-600 leading-relaxed">
+                              Maintain proper form: keep your core engaged, move with control, and breathe steadily throughout the movement.
+                            </p>
+                            <p className="text-[10px] text-gray-500 mt-2">
+                              (ExerciseDB demo not available for this step)
+                            </p>
+                          </div>
+                        );
+                      })()
+                    ) : (
+                      <div className="text-center">
+                        <p className="text-xs text-gray-600 mb-2">🧍‍♀️</p>
+                        <p className="text-xs text-gray-500">Select a workout step to see animated posture guidance</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {logMessage && (
+                  <p className="text-sm text-center text-green-600">{logMessage}</p>
+                )}
                 <button 
                   onClick={handleMarkComplete} 
-                  className="w-full px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors shadow-sm"
+                  disabled={loggingSession}
+                  className="w-full px-4 py-3 bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white font-medium rounded-lg transition-colors shadow-sm"
                 >
-                  Mark as Complete
+                  {loggingSession ? "Logging..." : "Mark as Complete"}
                 </button>
               </div>
             </aside>
